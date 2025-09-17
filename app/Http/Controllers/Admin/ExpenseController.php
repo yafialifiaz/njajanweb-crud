@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Expense;
@@ -22,32 +23,55 @@ class ExpenseController extends Controller
         return view('admin.expenses.create');
     }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'title'  => 'required',
-            'amount' => 'required|numeric',
-        ]);
+public function store(Request $request)
+{
+    $request->validate([
+        'description'  => 'required|string|max:255',
+        'amount'       => 'required|numeric',
+        'expense_date' => 'required|date',
+    ]);
 
-        Expense::create($request->all());
-        return redirect()->route('admin.expenses.index')->with('success', 'Pengeluaran ditambahkan');
-    }
+Expense::create([
+        'description'  => $request->description,
+        'amount'       => $request->amount,
+        'expense_date' => $request->expense_date,
+        'user_id'      => Auth::id(), // otomatis ambil id user yang login
+    ]);
+    return redirect()->route('admin.expenses.index')
+        ->with('success', 'Pengeluaran berhasil ditambahkan.');
+}
+
+public function update(Request $request, Expense $expense)
+{
+    $request->validate([
+        'description'  => 'required|string|max:255',
+        'amount'       => 'required|numeric',
+        'expense_date' => 'required|date',
+    ]);
+
+    $expense->update($request->only(['description', 'amount', 'expense_date']));
+
+    return redirect()->route('admin.expenses.index')
+        ->with('success', 'Pengeluaran diperbarui');
+}
 
     public function edit(Expense $expense)
     {
         return view('admin.expenses.edit', compact('expense'));
     }
 
-    public function update(Request $request, Expense $expense)
-    {
-        $request->validate([
-            'title'  => 'required',
-            'amount' => 'required|numeric',
-        ]);
+    // public function update(Request $request, Expense $expense)
+    // {
+    //             $request->validate([
+    //         'description'  => 'required|string|max:255',
+    //         'amount'       => 'required|numeric',
+    //         'expense_date' => 'required|date',
+    //     ]);
 
-        $expense->update($request->all());
-        return redirect()->route('admin.expenses.index')->with('success', 'Pengeluaran diperbarui');
-    }
+
+    //     $expense->update($request->all());
+    //     return redirect()->route('admin.expenses.index')->with('success', 'Pengeluaran diperbarui');
+    // }
 
     public function destroy(Expense $expense)
     {

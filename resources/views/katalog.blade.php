@@ -13,9 +13,9 @@
       @foreach ($products as $product)
         <div class="relative group">
           <div class="flex justify-center -mb-16 z-10 relative">
-            <img src="{{ asset('images/'.$product->image) }}" 
-                alt="{{ $product->name }}" 
-                class="w-32 sm:w-40 md:w-48 lg:w-56 xl:w-64 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl">
+<img src="{{ asset('storage/images/'.$product->image) }}" alt="{{ $product->name }}">
+              alt="{{ $product->name }}" 
+              class="w-32 sm:w-40 md:w-48 lg:w-56 xl:w-64 transition-transform duration-500 group-hover:scale-110 drop-shadow-2xl">
           </div>
           <div class="bg-white/80 backdrop-blur-md rounded-2xl shadow-lg p-6 pt-24 text-center transition group-hover:shadow-2xl">
             <h4 class="font-bold text-lg md:text-xl">{{ $product->name }}</h4>

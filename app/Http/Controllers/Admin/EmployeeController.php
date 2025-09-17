@@ -22,12 +22,13 @@ class EmployeeController extends Controller
         return view('admin.employees.create');
     }
 
+
     public function store(Request $request)
     {
         $request->validate([
             'name'  => 'required',
-            'email' => 'required|email|unique:employees',
-            'role'  => 'required',
+            // 'email' => 'required|email|unique:employees',
+            'position'  => 'required',
         ]);
 
         Employee::create($request->all());
@@ -43,8 +44,8 @@ class EmployeeController extends Controller
     {
         $request->validate([
             'name'  => 'required',
-            'email' => 'required|email|unique:employees,email,'.$employee->id,
-            'role'  => 'required',
+            // 'email' => 'required|email|unique:employees,email,'.$employee->id,
+            'position'  => 'required',
         ]);
 
         $employee->update($request->all());

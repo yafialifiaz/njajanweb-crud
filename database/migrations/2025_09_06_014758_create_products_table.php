@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('price'); // dalam rupiah: integer
             $table->integer('stock')->default(0); // stok harian (input manual)
             $table->string('producer',100); // nama produsen internal
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

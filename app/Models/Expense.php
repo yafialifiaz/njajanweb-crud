@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Expense extends Model
 {
-    public function user() { return $this->belongsTo(User::class); }
+    protected $fillable = [
+        'description',
+        'amount',
+        'expense_date',
+        'user_id',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

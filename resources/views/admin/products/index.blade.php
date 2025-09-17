@@ -10,12 +10,27 @@
 
   <table class="table">
     <thead>
-      <tr><th>No</th><th>Nama</th><th>Harga</th><th>Stok</th><th>Producer</th><th>Aksi</th></tr>
+      <tr>
+        <th>No</th>
+        <th>Foto</th>
+        <th>Nama</th>
+        <th>Harga</th>
+        <th>Stok</th>
+        <th>Producer</th>
+        <th>Aksi</th>
+      </tr>
     </thead>
     <tbody>
       @foreach($products as $p)
         <tr>
           <td>{{ $loop->iteration }}</td>
+          <td>
+            @if($p->image)
+<img src="{{ asset('storage/'.$product->image) }}" alt="{{ $product->name }}" width="100">
+            @else
+              <span>-</span>
+            @endif
+          </td>
           <td>{{ $p->name }}</td>
           <td>Rp {{ number_format($p->price,0,',','.') }}</td>
           <td>{{ $p->stock }}</td>

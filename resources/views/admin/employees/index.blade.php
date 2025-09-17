@@ -14,8 +14,8 @@
                     <tr>
                         <th>#</th>
                         <th>Nama</th>
-                        <th>Email</th>
-                        <th>Role</th>
+                        {{-- <th>Email</th> --}}
+                        <th>Jabatan</th>
                         <th>Tanggal Dibuat</th>
                         <th>Aksi</th>
                     </tr>
@@ -25,8 +25,8 @@
                         <tr>
                             <td>{{ $employee->id }}</td>
                             <td>{{ $employee->name }}</td>
-                            <td>{{ $employee->email }}</td>
-                            <td>{{ ucfirst($employee->role) }}</td>
+                            {{-- <td>{{ $employee->email }}</td> --}}
+                            <td>{{ ucfirst($employee->position) }}</td>
                             <td>{{ $employee->created_at->format('d M Y') }}</td>
                             <td>
                                 <a href="{{ route('admin.employees.show', $employee->id) }}" class="btn btn-sm btn-info">Detail</a>
